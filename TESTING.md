@@ -162,3 +162,28 @@ patch has not yet undergone independent runtime testing.
 
 The results documented here distinguish observed development
 testing from validation that remains outstanding.
+
+
+## 9. Separate battery charge-limit series (v2, submitted 2026-12-10)
+
+This section documents the separate battery charge-limit patch series; it does
+not change the testing scope or upstream status of the platform-profile patch
+described above.
+
+The v2 series reports the following testing on the actual Xiaomi Redmi Book
+Pro 16 2024 (TM2309):
+
+- Built the in-tree driver against `platform-drivers-x86 for-next` at base
+  `651456dcd86b`.
+- Verified `Standard` and `Long Life` selection through
+  `/sys/class/power_supply/BAT0/charge_types`.
+- Confirmed that selecting `Long Life` enforces the firmware's fixed 80%
+  charge limit.
+
+The exact cover letter and patch messages are archived in
+[`patches/charge-limit-v2/`](patches/charge-limit-v2/README.md).
+
+**Upstream status of this battery series:** submitted by email on 2026-12-10;
+maintainer review and acceptance are not yet confirmed. This is distinct from
+the platform-profile patch's maintainer application notice recorded in
+[UPSTREAM.md](UPSTREAM.md).
