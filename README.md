@@ -74,7 +74,7 @@ See [TESTING.md](TESTING.md) for the full test scope and limitations.
 - [Submitted v2 patch](patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch)
 - [Upstream source/commit reference](SOURCE.md)
 
-The repository keeps the submitted patch as an archival artifact. The complete driver source is maintained by the Linux kernel project; see SOURCE.md for how to identify the corresponding upstream revision.
+The repository keeps the submitted patch as an archival artifact and also includes a provenance-documented source snapshot under [driver/](driver/). That snapshot was reconstructed from the stated Linux base commit plus the exact submitted profile patch; it is not a replacement for the canonical driver in the Linux kernel tree. See [SOURCE.md](SOURCE.md) and [driver/README.md](driver/README.md) for provenance.
 
 ## Hardware notes
 
