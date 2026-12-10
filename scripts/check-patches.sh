@@ -20,8 +20,10 @@ checkout_base() {
     local commit="$2"
     local tree="$TMP/$name"
 
-    git clone --quiet --filter=blob:none --no-checkout "$KERNEL_URL" "$tree"
-    git -C "$tree" fetch --quiet --depth=1 origin "$commit"
+    mkdir -p "$tree"
+    git -C "$tree" init --quiet
+    git -C "$tree" remote add origin "$KERNEL_URL"
+    git -C "$tree" fetch --quiet --filter=blob:none --depth=1 origin "$commit"
     git -C "$tree" checkout --quiet --detach FETCH_HEAD
     printf '%s\n' "$tree"
 }
