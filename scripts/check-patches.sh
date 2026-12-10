@@ -18,7 +18,7 @@ prepare_tree() {
 
     for path in "$@"; do
         mkdir -p "$tree/$(dirname "$path")"
-        echo "Fetching $path at $commit"
+        echo "Fetching $path at $commit" >&2
         curl --fail --silent --show-error --location \
             "$KERNEL_RAW/$commit/$path" \
             --output "$tree/$path"
