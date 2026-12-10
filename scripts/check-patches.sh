@@ -49,7 +49,12 @@ BATTERY_TREE="$(prepare_tree battery 651456dcd86b1c066076ab895490e8557e2dcf9e \
     drivers/platform/x86/Kconfig)"
 
 while IFS= read -r patch_name; do
-    [[ -z "$patch_name" || "$patch_name" == #* ]] && continue
+    if [[ -z "$patch_name" ]]; then
+        continue
+    fi
+    case "$patch_name" in
+        \#*) continue ;;
+    esac
     patch_path="$ROOT/patches/charge-limit-v2/$patch_name"
     [[ -f "$patch_path" ]] || {
         echo "Missing patch listed in series: $patch_name" >&2
