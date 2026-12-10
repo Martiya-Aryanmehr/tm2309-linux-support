@@ -5,7 +5,28 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-KERNEL_URL="https://github.com/torvalds/linux.git"
+KERNEL_RAW="https://raw.githubusercontent.com/torvalds/linux"
+
+prepare_tree() {
+    local name="$1"
+    local commit="$2"
+    shift 2
+    local tree="$TMP/$name"
+
+    mkdir -p "$tree"
+    git -C "$tree" init --quiet
+
+    for path in "$@"; do
+        mkdir -p "$tree/$(dirname "$path")"
+        echo "Fetching $path at $commit"
+        curl --fail --silent --show-error --location \
+            "$KERNEL_RAW/$commit/$path" \
+            --output "$tree/$path"
+        git -C "$tree" add "$path"
+    done
+
+    printf '%s\n' "$tree"
+}
 
 check_patch() {
     local tree="$1"
@@ -15,26 +36,18 @@ check_patch() {
     git -C "$tree" apply --whitespace=error "$patch"
 }
 
-checkout_base() {
-    local name="$1"
-    local commit="$2"
-    local tree="$TMP/$name"
-
-    mkdir -p "$tree"
-    git -C "$tree" init --quiet
-    git -C "$tree" remote add origin "$KERNEL_URL"
-    git -C "$tree" fetch --quiet --filter=blob:none --depth=1 origin "$commit"
-    git -C "$tree" checkout --quiet --detach FETCH_HEAD
-    printf '%s\n' "$tree"
-}
-
 echo "== Platform-profile patch =="
-PROFILE_TREE="$(checkout_base profile 2268d837dea13a78639fa3dad60472bb67478709)"
-check_patch "$PROFILE_TREE" "$ROOT/patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch"
+PROFILE_TREE="$(prepare_tree profile 2268d837dea13a78639fa3dad60472bb67478709 \
+    drivers/platform/x86/bitland-mifs-wmi.c)"
+check_patch "$PROFILE_TREE" \
+    "$ROOT/patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch"
 
 echo
 echo "== Battery charge-limit v2 series =="
-BATTERY_TREE="$(checkout_base battery 651456dcd86b1c066076ab895490e8557e2dcf9e)"
+BATTERY_TREE="$(prepare_tree battery 651456dcd86b1c066076ab895490e8557e2dcf9e \
+    drivers/platform/x86/bitland-mifs-wmi.c \
+    drivers/platform/x86/Kconfig)"
+
 while IFS= read -r patch_name; do
     [[ -z "$patch_name" || "$patch_name" == #* ]] && continue
     patch_path="$ROOT/patches/charge-limit-v2/$patch_name"
@@ -46,4 +59,4 @@ while IFS= read -r patch_name; do
 done < "$ROOT/patches/charge-limit-v2/series"
 
 echo
-echo "All archived patch series apply cleanly to their recorded base commits."
+echo "All archived patch series apply cleanly to their recorded base files."
