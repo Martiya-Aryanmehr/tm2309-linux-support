@@ -139,9 +139,7 @@ upstream integration testing.
 Patch v2 was submitted to the Linux kernel
 `platform-driver-x86` mailing list on November 25, 2026.
 
-The patch is awaiting review.
-
-It has not been accepted into the mainline Linux kernel.
+The maintainer confirmed on 2026-12-01 that the patch was applied to his local `review-ilpo-next` branch. Public publication of that branch and inclusion in mainline Linux were not confirmed by the status check recorded in [UPSTREAM.md](UPSTREAM.md).
 
 Submitted patch:
 
