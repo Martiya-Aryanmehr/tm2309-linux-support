@@ -1,10 +1,9 @@
 # Changelog
 
-## 2026-12-10 — repository quality improvements
+## 2026-12-10 — test evidence tooling
 
-- Clarified the README and source documentation to describe the included, provenance-documented driver snapshot accurately.
-- Corrected the platform-profile testing report to reflect the maintainer's 2026-12-01 local-branch application notice.
-- Added automated patch applicability checks and contributor guidance.
+- Added a read-only, privacy-conscious TM2309 hardware evidence collector.
+- Documented repeatable snapshots for platform profiles and battery charge types.
 
 ## 2026-12-10 — battery charge-limit series
 
