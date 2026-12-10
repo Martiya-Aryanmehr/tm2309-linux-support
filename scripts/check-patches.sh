@@ -5,7 +5,7 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-KERNEL_RAW="https://raw.githubusercontent.com/torvalds/linux"
+KERNEL_CDN="https://cdn.jsdelivr.net/gh/torvalds/linux@"
 
 prepare_tree() {
     local name="$1"
@@ -20,9 +20,9 @@ prepare_tree() {
         mkdir -p "$tree/$(dirname "$path")"
         echo "Fetching $path at $commit" >&2
         curl --fail --silent --show-error --location \
-            "$KERNEL_RAW/$commit/$path" \
-            --output "$tree/$path"
-        git -C "$tree" add "$path"
+            "$KERNEL_CDN$commit/$path" \
+            --output "$tree/$path" || return 1
+        git -C "$tree" add "$path" || return 1
     done
 
     printf '%s\n' "$tree"
