@@ -1,0 +1,35 @@
+name: Patch validation
+
+on:
+  push:
+    paths:
+      - "patches/**"
+      - "driver/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "patches/**"
+      - "driver/**"
+      - "scripts/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  patch-apply-check:
+    name: Check patches against recorded Linux bases
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out support repository
+        uses: actions/checkout@v4
+
+      - name: Install Git
+        run: |
+          git --version
+          git config --global advice.detachedHead false
+
+      - name: Validate archived patch series
+        run: bash scripts/check-patches.sh
