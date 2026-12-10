@@ -185,3 +185,27 @@ The exact cover letter and patch messages are archived in
 maintainer review and acceptance are not yet confirmed. This is distinct from
 the platform-profile patch's maintainer application notice recorded in
 [UPSTREAM.md](UPSTREAM.md).
+
+## Collecting reproducible hardware evidence
+
+On the TM2309 itself, run the repository's privacy-conscious collector from the repository root:
+
+```bash
+bash scripts/collect-hardware-evidence.sh baseline
+```
+
+For a test matrix, select one state in the desktop controls, then capture it with a distinct label. The collector is read-only; it does not change profiles or charge settings.
+
+Example labels:
+
+```bash
+bash scripts/collect-hardware-evidence.sh profile-low-power
+bash scripts/collect-hardware-evidence.sh profile-balanced
+bash scripts/collect-hardware-evidence.sh profile-performance
+bash scripts/collect-hardware-evidence.sh profile-max-power
+bash scripts/collect-hardware-evidence.sh charge-standard
+bash scripts/collect-hardware-evidence.sh charge-long-life
+```
+
+Only run labels for states that were actually selected and observed. Review each generated report before sharing it. The script intentionally excludes serial numbers, UUIDs, and full kernel logs. Attach the resulting text files to an issue or share them with the maintainer for inclusion in this repository's test record. Do not add reports containing personal information.
+
