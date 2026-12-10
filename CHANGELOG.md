@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-10 — battery charge-limit series
+## 2026-12-10 — repository quality improvements\n\n- Clarified the README and source documentation to describe the included, provenance-documented driver snapshot accurately.\n- Corrected the platform-profile testing report to reflect the maintainer's 2026-12-01 local-branch application notice.\n- Added automated patch applicability checks and contributor guidance.\n\n## 2026-12-10 — battery charge-limit series
 
 - Archived the exact v2 cover letter and two patch messages for TM2309 battery charge-limit support.
 - Added a patch-series README and application-order file under `patches/charge-limit-v2/`.
