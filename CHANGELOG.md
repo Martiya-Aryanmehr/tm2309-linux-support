@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-10 — battery charge-limit series
+
+- Archived the exact v2 cover letter and two patch messages for TM2309 battery charge-limit support.
+- Added a patch-series README and application-order file under `patches/charge-limit-v2/`.
+- Recorded the series as submitted for review, separate from the earlier platform-profile patch already applied to the maintainer's local review branch.
+
 ## 2026-12-10
 
 - Updated upstream status after locating Ilpo Järvinen's 2026-12-01 confirmation that the v2 profile patch had been applied to his local `review-ilpo-next` branch.
