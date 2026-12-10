@@ -1,90 +1,96 @@
 # Xiaomi Redmi Book Pro 16 2024 (TM2309) — Linux Support
 
-Linux platform profile support for the Xiaomi Redmi Book Pro 16 2024, identified by DMI as `XIAOMI / TM2309`.
+Linux platform-profile support for the Xiaomi Redmi Book Pro 16 2024, identified by DMI as `XIAOMI / TM2309`.
 
-This project documents the development, testing, and upstream submission of platform profile support for the TM2309 laptop through the existing `bitland-mifs-wmi` Linux kernel driver.
+This repository documents the hardware investigation, implementation, testing, and upstream contribution for TM2309 support in the existing Linux kernel `bitland-mifs-wmi` driver.
 
-## Project Status
+## Project status
 
-**Upstream status:** Patch v2 submitted to the `platform-driver-x86` mailing list on November 25, 2026. Awaiting review.
+<details>
+<summary>Upstream status (updated 2026-12-10)</summary>
 
-**Hardware:** Xiaomi Redmi Book Pro 16 2024  
-**Board:** TM2309  
-**Operating system used for testing:** Arch Linux  
-**Test kernel:** `7.3.5-arch1-1`
+**Accepted by maintainer:** Ilpo Järvinen confirmed on 2026-12-01 that the v2 patch was applied to his local `review-ilpo-next` branch.
 
-## Supported Platform Profiles
+**Commit:** `82fcec964621184cb84f5bd5eb91793fd47ad1c4`
 
-The proposed driver quirk maps the platform profiles to the following firmware QFAN values:
+**Public branch / mainline:** At the time of the maintainer's message, the commit was not yet visible in the public `platform-drivers-x86/review-ilpo-next` branch. This repository does not claim that the change has reached mainline Linux.
 
-| Linux platform profile | QFAN value |
+See [UPSTREAM.md](UPSTREAM.md) for the exact maintainer message and links.
+
+</details>
+
+| Item | Value |
+|---|---|
+| Laptop | Xiaomi Redmi Book Pro 16 2024 |
+| Board | TM2309 |
+| DMI vendor | `XIAOMI` |
+| CPU | Intel Core Ultra 7 155H |
+| OS used for documented testing | Arch Linux |
+| Historical test kernel | `7.3.5-arch1-1` |
+
+## Supported platform profiles
+
+The TM2309 firmware uses the following QFAN values:
+
+| Linux platform profile | Firmware QFAN value |
 |---|---:|
 | Low Power | 2 |
 | Balanced | 1 |
 | Performance | 3 |
 | Max Power | 4 |
 
-The firmware also reports QFAN value `0` as Balanced. The proposed implementation treats this value as read-only and uses QFAN `1` when setting Balanced.
+The firmware may report QFAN value `0` as a stale Balanced state after resume. The driver maps it to Balanced for readback but marks it non-settable, so selecting Balanced writes QFAN `1`.
 
-Performance mode is configured for both AC and battery operation.
+A battery-specific Performance entry keeps Performance selectable while running on battery. The AC-type check is skipped because the required WMI functionality is not implemented by this model's firmware.
 
 ## Implementation
 
-The support is implemented as a TM2309-specific quirk in the existing upstream `bitland-mifs-wmi` driver.
+The change is a TM2309-specific quirk in the existing upstream `bitland-mifs-wmi` driver; it is not a separate driver or a userspace daemon.
 
 The DMI match uses:
 
 - System vendor: `XIAOMI`
 - Board name: `TM2309`
 
-The quirk also skips the AC type check because the required AC type WMI functionality is not available on this platform.
+The accepted upstream change adds the profile entries and DMI quirk. It does not add fan RPM or temperature monitoring.
 
-No separate driver or proprietary userspace service is required by the proposed implementation.
+## Using the feature
+
+Once running a kernel that contains the change, inspect and select profiles through the standard Linux platform-profile interface. See [USAGE.md](USAGE.md).
 
 ## Testing
 
-The development build was tested on the actual TM2309 hardware.
+Testing was performed on the author's actual TM2309 device using a local development build. The report distinguishes local development testing from validation of the exact submitted patch.
 
-Tests performed:
+Important limitations:
+- The tested hwmon interface returned `EOPNOTSUPP` for fan RPM and temperature readings.
+- CPU-load observations do not independently prove physical fan response.
+- The exact standalone v2 patch was not independently loaded as a module or subjected to full modpost/runtime testing.
 
-- External module compilation against the running Arch Linux kernel.
-- Successful loading of the custom module.
-- Verification of the TM2309 platform profile choices.
-- Profile selection and readback for all four profiles on AC power.
-- Performance profile selection and readback on battery power.
-- AC-to-battery and battery-to-AC transition checks while Performance was selected.
-- Controlled CPU-load tests using four concurrent `yes` processes.
-- Inspection of available hwmon interfaces and driver diagnostics.
+See [TESTING.md](TESTING.md) for the full test scope and limitations.
 
-### Important limitations
+## Source and patch
 
-- Firmware fan RPM and temperature readings exposed through the driver's hwmon interface returned `EOPNOTSUPP` during testing.
-- The CPU-load measurements provide useful observations but do not independently prove the physical fan response to each QFAN value.
-- The tested development source included local compatibility changes for the installed Arch kernel headers. Those changes are separate from the submitted upstream patch.
+- [Submitted v2 patch](patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch)
+- [Upstream source/commit reference](SOURCE.md)
 
-See [TESTING.md](TESTING.md) for the detailed testing report, including the test scope and known limitations.
+The repository keeps the submitted patch as an archival artifact. The complete driver source is maintained by the Linux kernel project; see SOURCE.md for how to identify the corresponding upstream revision.
 
-## Patch
+## Hardware notes
 
-The upstream submission is maintained separately from local development modifications.
+See [HARDWARE.md](HARDWARE.md) for the known device identifiers, firmware observations, and investigation notes.
 
-See the [exact v2 patch submitted to the mailing list](patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch).
+## Project history
 
-## Upstream Discussion
-
-The patch was submitted to the Linux kernel `platform-driver-x86` mailing list.
-
-This project is not yet part of the mainline Linux kernel. Its upstream status will be updated as the review progresses.
-
-See [UPSTREAM.md](UPSTREAM.md) for the submission history, maintainer feedback, and review status.
+See [CHANGELOG.md](CHANGELOG.md) for repository changes and [UPSTREAM.md](UPSTREAM.md) for the mailing-list review history.
 
 ## Author
 
 **Martiya Aryan Mehr**
 
-- GitHub: [@martiya-aryanmehr](https://github.com/martiya-aryanmehr)
+- GitHub: [@Martiya-Aryanmehr](https://github.com/Martiya-Aryanmehr)
 - Telegram: [@martiya_a](https://t.me/martiya_a)
 
 ---
 
-*This repository documents hardware-specific Linux support development and upstream contribution work. Testing results are from the author's own TM2309 device.*
+This repository documents hardware-specific Linux support development and upstream contribution work. Testing results are from the author's own TM2309 device.
