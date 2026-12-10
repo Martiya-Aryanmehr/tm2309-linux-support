@@ -1,0 +1,43 @@
+From: Martiya Aryan Mehr <Martiya.ar@gmail.com>
+To: platform-driver-x86@vger.kernel.org
+Cc: hansg@kernel.org, ilpojarvinen@linux.intel.com, qby140326@gmail.com, ilyagladyshev@linux.dev, bozhenpeng93@gmail.com
+Date: 2026-12-10 14:55:46 UTC
+Subject: [PATCH v2 0/2] platform/x86: bitland-mifs-wmi: add TM2309 charge-limit support
+
+This series adds per-model feature flags to the Bitland MIFS WMI
+driver and exposes the TM2309 battery charge limit through the power
+supply CHARGE_TYPES property.
+
+The first patch introduces a supported_features bitmask and uses it
+to control optional sysfs attributes and keyboard LED support. The
+second patch adds the TM2309 battery interface and exposes Standard
+and Long Life charge types on BAT0.
+
+Changes in v2:
+- Split the original change into a two-patch series.
+- Use a bitmask-based quirk for optional feature support.
+- Replace battery protocol magic numbers with named macros.
+- Use guard(mutex) and scoped_guard(mutex) for battery locking.
+- Remove the dynamic kb_mode probe and use the TM2309 feature quirk
+  to hide the unsupported attribute.
+- Sort the headers.
+
+Testing:
+- Built the in-tree driver against platform-drivers-x86 for-next.
+- Tested the charge-limit feature on Xiaomi Redmi Book Pro 16 2024
+  (TM2309).
+- Verified Standard and Long Life selection through
+  /sys/class/power_supply/BAT0/charge_types.
+- Confirmed that Long Life enforces the 80% charge limit.
+
+Martiya Aryan Mehr (2):
+  platform/x86: bitland-mifs-wmi: add feature flags for attributes
+  platform/x86: bitland-mifs-wmi: add TM2309 charge limit support
+
+ drivers/platform/x86/Kconfig | 1 +
+ drivers/platform/x86/bitland-mifs-wmi.c | 341 ++++++++++++++++++++++--
+ 2 files changed, 325 insertions(+), 17 deletions(-)
+
+base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+--
+2.56.1
