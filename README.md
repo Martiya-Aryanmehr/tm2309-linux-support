@@ -94,3 +94,22 @@ See [CHANGELOG.md](CHANGELOG.md) for repository changes and [UPSTREAM.md](UPSTRE
 ---
 
 This repository documents hardware-specific Linux support development and upstream contribution work. Testing results are from the author's own TM2309 device.
+
+
+## Additional submission: battery charge-limit support
+
+A separate v2 two-patch series for TM2309 battery charge-limit control was sent
+to the `platform-driver-x86` mailing list on 2026-12-10. It is **submitted
+for review**, not yet accepted.
+
+The series adds model-specific feature flags and exposes the firmware's fixed
+80% charge limit as the Standard / Long Life charge type on BAT0.
+
+- [Series archive and exact patch messages](patches/charge-limit-v2/)
+- [Cover letter](patches/charge-limit-v2/0000-cover-letter.patch)
+- [Patch 1/2 — feature flags](patches/charge-limit-v2/0001-platform-x86-bitland-mifs-wmi-add-feature-flags-for-attributes.patch)
+- [Patch 2/2 — battery charge limit](patches/charge-limit-v2/0002-platform-x86-bitland-mifs-wmi-add-tm2309-charge-limit-support.patch)
+
+This battery series is separate from the earlier platform-profile patch that
+the maintainer confirmed applying to his local review branch. SMTP acceptance
+of the new messages is not a review or merge confirmation.
