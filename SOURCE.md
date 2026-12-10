@@ -1,6 +1,16 @@
 # Driver Source Reference
 
-The TM2309 profile support is a small hardware-specific quirk in the Linux kernel's existing `drivers/platform/x86/bitland-mifs-wmi.c` driver.
+The TM2309 platform-profile support is a hardware-specific quirk in the Linux kernel's existing `drivers/platform/x86/bitland-mifs-wmi.c` driver.
+
+## Source snapshot in this repository
+
+This repository includes [`driver/bitland-mifs-wmi.c`](driver/bitland-mifs-wmi.c), a complete source snapshot reconstructed by taking the upstream driver at base commit `2268d837dea13a78639fa3dad60472bb67478709` and applying the exact submitted TM2309 v2 profile patch.
+
+- Base source: [Linux driver at the base commit](https://github.com/torvalds/linux/blob/2268d837dea13a78639fa3dad60472bb67478709/drivers/platform/x86/bitland-mifs-wmi.c)
+- Snapshot provenance: [driver/README.md](driver/README.md)
+- Submitted patch: [profile patch v2](patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch)
+
+The snapshot is provided for review and reproducibility. It is not claimed to be the current Linux driver, nor does its presence imply that the patch is already in Linus' mainline tree.
 
 ## Accepted change
 
@@ -9,14 +19,10 @@ The TM2309 profile support is a small hardware-specific quirk in the Linux kerne
 - Maintainer application: 2026-12-01, to the local `review-ilpo-next` branch
 - [Mailing-list review and application record](https://lore-kernel.gnuweeb.org/platform-driver-x86/20261125223322.3720-1-martiya.ar%40gmail.com/T/)
 
-## Why the full driver file is not copied here
+## Canonical upstream source
 
-The accepted change modifies an existing kernel driver. Copying a complete driver file without first verifying the exact parent revision and applying the maintainer's commit would risk publishing a mismatched or misleading source snapshot.
-
-For that reason, this repository archives the exact submitted v2 patch and records the maintainer-applied commit instead of presenting an unverified full driver file as the accepted source.
-
-To inspect the kernel source, use the Linux kernel repository and select the revision/branch that contains commit `82fcec964621184cb84f5bd5eb91793fd47ad1c4`. The relevant source path is:
+The canonical driver remains in the Linux kernel repository at:
 
 `drivers/platform/x86/bitland-mifs-wmi.c`
 
-The local review-branch application is confirmed by the maintainer's message; public publication and mainline inclusion are separate milestones tracked in [UPSTREAM.md](UPSTREAM.md).
+Use a kernel revision that contains the maintainer-applied commit above when checking the accepted upstream result. Public maintainer-branch publication and mainline inclusion are separate milestones tracked in [UPSTREAM.md](UPSTREAM.md).
