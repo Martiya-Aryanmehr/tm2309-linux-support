@@ -1,24 +1,29 @@
 # Changelog
 
-## 2026-12-10 — test evidence tooling
+## 2026-12-11 — separate project repositories
+
+- Dedicated this repository exclusively to the TM2309 platform-profile patch.
+- Moved the separate battery charge-limit v2 series to
+  [tm2309-battery-charge-limit](https://github.com/Martiya-Aryanmehr/tm2309-battery-charge-limit).
+- Kept the exact submitted battery cover letter and both patch messages in the
+  battery repository; removed the duplicate archive from this repository.
+- Separated documentation and CI responsibilities so each repository checks
+  only its own contribution.
+
+## 2026-12-10 — hardware evidence tooling
 
 - Added a read-only, privacy-conscious TM2309 hardware evidence collector.
-- Documented repeatable snapshots for platform profiles and battery charge types.
+- Documented repeatable snapshots for platform-profile states.
 
-## 2026-12-10 — battery charge-limit series
+## 2026-12-10 — upstream status
 
-- Archived the exact v2 cover letter and two patch messages for TM2309 battery charge-limit support.
-- Added a patch-series README and application-order file under `patches/charge-limit-v2/`.
-- Recorded the series as submitted for review, separate from the earlier platform-profile patch already applied to the maintainer's local review branch.
+- Recorded Ilpo Järvinen's 2026-12-01 confirmation that the v2 profile patch
+  was applied to his local `review-ilpo-next` branch.
+- Clarified that public maintainer-branch publication and mainline inclusion
+  were not confirmed by the recorded status check.
+- Added usage, hardware/firmware, source-reference, and contribution guidance.
 
-## 2026-12-10
+## 2026-11-26 — initial repository
 
-- Updated upstream status after locating Ilpo Järvinen's 2026-12-01 confirmation that the v2 profile patch had been applied to his local `review-ilpo-next` branch.
-- Clarified that public maintainer-branch publication and mainline inclusion are not yet confirmed by this repository's status check.
-- Added usage, hardware/firmware, and source-reference documentation.
-- Reorganized the README around project status, supported profiles, testing, and contribution history.
-
-## 2026-11-26
-
-- Initial public repository documentation for TM2309 Linux platform-profile support.
-- Added the v2 patch archive, test report, and initial upstream submission history.
+- Added public documentation for TM2309 Linux platform-profile support.
+- Archived the v2 profile patch, testing report, and upstream submission history.
