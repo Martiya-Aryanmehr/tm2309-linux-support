@@ -1,4 +1,4 @@
-name: Patch validation
+name: Platform profile patch validation
 
 on:
   push:
@@ -19,18 +19,14 @@ permissions:
   contents: read
 
 jobs:
-  patch-apply-check:
-    name: Check patches against recorded Linux bases
+  profile-patch-apply-check:
+    name: Check platform-profile patch against recorded Linux base
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out support repository
+      - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Install Git
-        run: |
-          git --version
-          git config --global advice.detachedHead false
-
-      - name: Validate archived patch series
+      - name: Check Git
+        run: git --version
+      - name: Validate profile patch
         run: bash scripts/check-patches.sh
