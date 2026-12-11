@@ -12,4 +12,4 @@ This directory contains the complete `bitland-mifs-wmi.c` source file with the T
 
 The file was reconstructed by taking the base-commit source and applying the exact additions shown in the submitted v2 patch. The additions are the TM2309 profile table and the matching DMI entry. This is a source snapshot of that accepted change, not a claim that the commit is already present in Linus' mainline tree.
 
-The source snapshot is kept separate from the later local development work and the separate charge-limit patch series.
+The source snapshot is kept separate from later local development work. The independent battery charge-limit series has its own repository: [tm2309-battery-charge-limit](https://github.com/Martiya-Aryanmehr/tm2309-battery-charge-limit).
