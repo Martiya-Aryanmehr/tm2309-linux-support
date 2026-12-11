@@ -68,9 +68,14 @@ Known limitations:
 
 See [TESTING.md](TESTING.md) for the complete scope and limitations.
 
-## Source and patch
+## Exact mailing-list submission archive
 
-- [Submitted v2 profile patch](patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch)
+- [Submission metadata, Message-ID and review status](docs/SUBMISSION.md)
+- [Exact submitted v2 patch](patches/0001-platform-x86-bitland-mifs-wmi-add-profile-support-for-xiaomi-tm2309.patch)
+- [One-patch series manifest](patches/series)
+
+The archived patch is the original one-message `[PATCH v2 1/1]` submission;
+there was no separate cover letter.
 - [Source provenance and upstream reference](SOURCE.md)
 
 The repository includes a provenance-documented source snapshot under
